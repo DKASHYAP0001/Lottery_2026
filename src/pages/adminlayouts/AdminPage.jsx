@@ -1,0 +1,182 @@
+import React, { useState, useEffect } from "react";
+import { useParams } from "react-router-dom";
+import DataTablePage from "./DataTablePage";
+import Application from "./Application";
+import Plots from "./plots";
+import BankDetailsForm from "./BankDetailsForm";
+import CategoryQuota from "./CategoryQuota";
+// import Application from "./Application";
+
+
+const AdminPage = ({ page: propPage }) => {
+  // console.log("🚀 ~ AdminPage ~ propPage:", propPage)
+
+  // api/Project/GetData_Project
+  // IsActive
+  // CompanyID
+
+  // api/Project/Insert_Project
+  // Description
+  // ProjectCode
+  // CreatedByUser
+  // CompanyID
+
+  // api/Project/Update_Project
+  // Description
+  // ProjectCode
+  // ProjectID
+  // ModifiedByUser
+  // CompanyID
+
+  // api/Project/Delete_Project
+  // ProjectID
+  // DeleteByUser
+  // IsActive
+
+  // api/Project/GetSingleData_Project
+  // ProjectID
+
+  // api/Project/GetDataDropDown_Project
+  // CompanyID
+
+  return (
+    <div className="py-4 pb-2">
+      {
+        propPage === "DemandDraftAmount" ? (
+          <DataTablePage
+            page={propPage}
+            getDataApiUrl={"Amount/GetData_Amount"}
+            updateApiUrl={"Amount/Update_Amount"}
+            deleteApiUrl={"Amount/Delete_Amount"}
+            addApiUrl={"Amount/Insert_Amount"}
+            getSingleDataApiUrl={"Amount/GetSingleData_Amount"}
+
+            listCode={"AmountCode"}
+            listId={"AmountID"}
+          />
+        )
+          :
+          propPage === "bank" ? (
+            <DataTablePage
+              page={propPage}
+              getDataApiUrl={"Bank/GetData_Bank"}
+              updateApiUrl={"Bank/Update_Bank"}
+              deleteApiUrl={"Bank/Delete_Bank"}
+              addApiUrl={"Bank/Insert_Bank"}
+              getSingleDataApiUrl={"Bank/GetSingleData_Bank"}
+
+              listCode={"BankCode"}
+              listId={"BankID"}
+            />
+          )
+            :
+            propPage === "Annual-Income" ? (
+              <DataTablePage
+                page={propPage}
+                getDataApiUrl={"AnnualIncome/GetData_AnnualIncome"}
+                updateApiUrl={"AnnualIncome/Update_AnnualIncome"}
+                deleteApiUrl={"AnnualIncome/Delete_AnnualIncome"}
+                addApiUrl={"AnnualIncome/Insert_AnnualIncome"}
+                getSingleDataApiUrl={"AnnualIncome/GetSingleData_AnnualIncome"}
+
+                listCode={"AnnualIncomeCode"}
+                listId={"AnnualIncomeID"}
+              />
+            )
+              :
+              propPage === "Category" ? (
+                <DataTablePage
+                  page={propPage}
+                  getDataApiUrl={"Category/GetData_Category"}
+                  updateApiUrl={"Category/Update_Category"}
+                  deleteApiUrl={"Category/Delete_Category"}
+                  addApiUrl={"Category/Insert_Category"}
+                  getSingleDataApiUrl={"Category/GetSingleData_Category"}
+
+                  listCode={"CategoryCode"}
+                  listId={"CategoryID"}
+                />
+              )
+                :
+                propPage === "caste" ? (
+                  <DataTablePage
+                    page={propPage}
+                    getDataApiUrl={"Cast/GetData_Cast"}
+                    addApiUrl={"Cast/Insert_Cast"}
+                    updateApiUrl={"Cast/Update_Cast"}
+                    deleteApiUrl={"Cast/Delete_Cast"}
+                    getSingleDataApiUrl={"Cast/GetSingleData_Cast"}
+
+                    listCode={"CastCode"}
+                    listId={"CastID"}
+                  />
+                )
+                  :
+                  propPage === "City" ? (
+                    <DataTablePage
+                      page={propPage}
+                      getDataApiUrl={"City/GetData_City"}
+                      addApiUrl={"City/Insert_City"}
+                      updateApiUrl={"City/Update_City"}
+                      deleteApiUrl={"City/Delete_City"}
+                      getSingleDataApiUrl={"City/GetSingleData_City"}
+
+                      listCode={"CityCode"}
+                      listId={"CityID"}
+                    />
+                  )
+                    :
+                    propPage === "project" ? (
+                      <DataTablePage
+                        page={propPage}
+                        getDataApiUrl={"Project/GetData_Project"}
+                        addApiUrl={"Project/Insert_Project"}
+                        updateApiUrl={"Project/Update_Project"}
+                        deleteApiUrl={"Project/Delete_Project"}
+                        getSingleDataApiUrl={"Project/GetSingleData_Project"}
+
+                        listCode={"ProjectCode"}
+                        listId={"ProjectID"}
+                      />
+                    )
+                      :
+                      propPage === "bank-details" ? (
+                        <>
+                          <BankDetailsForm />
+                        </>
+                      )
+                        :
+                        propPage === "Application" ? (
+                          <>
+                            <Application />
+                          </>
+                        )
+                          :
+                          propPage === "plot" ? (
+                            <>
+                              <Plots />
+                            </>
+                          )
+                            :
+                            propPage === "Category-Quota" ? (
+                              <>
+                                <CategoryQuota />
+                              </>
+                            )
+                              :
+                              (
+                                <DataTablePage
+                                  page={propPage}
+                                  getDataApiUrl={""}
+                                  updateApiUrl={""}
+                                  deleteApiUrl={""}
+                                  addApiUrl={""}
+                                  getSingleDataApiUrl={""}
+                                />
+                              )
+      }
+    </div>
+  );
+};
+
+export default AdminPage;
